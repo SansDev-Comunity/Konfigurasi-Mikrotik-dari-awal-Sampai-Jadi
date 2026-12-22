@@ -1,0 +1,1 @@
+# Konfigurasi-Mikrotik-dari-awal-Sampai-Jadi
