@@ -162,3 +162,18 @@ Tips keamanan:
 
 - Jangan buka Winbox/SSH/HTTP ke WAN; cukup UDP 13231. <br>
 - Backup berisi private key WireGuard — simpan file backup di tempat aman. <br>
+
+# 9. Troubleshooting
+
+| **Gejala** | **Penyebab & Solusi** | 
+| :--- | :--- |
+| Handshake tidak pernah terjadi | Cek Endpoint (IP/DDNS + port), pastikan rule WireGuard UDP di atas drop WAN, cek modem/double NAT, cocokkan Public Key router di klien dan Public Key klien di peer router |
+| Handshake jalan tapi tidak bisa ping 10.10.10.1 | Cek Address klien 10.10.10.2/32, Allowed IPs klien memuat 10.10.10.0/24, Allowed Address di peer router 10.10.10.2/32 |
+| Bisa ping router tapi tidak bisa akses perangkat LAN | Pastikan rule VPN ke LAN berada sebelum Drop sisanya; Allowed IPs klien memuat 192.168.88.0/24 |
+| Ping 192.168.88.1 jalan, tapi Winbox gagal | /ip service print — tambahkan 10.10.10.0/24 ke address Winbox dan SSH |
+| Bisa akses LAN tapi internet full tunnel tidak jalan | Allowed IPs klien 0.0.0.0/0, DNS 192.168.88.1, wg0 harus masuk list LAN, cek urutan rule LAN ke WAN dan NAT masquerade |
+| Internet lambat/website tertentu macet | Coba MTU klien 1380 (atau /interface wireguard set wg0 mtu=1380) |
+| HP tetap pakai data seluler saat split tunnel | Normal untuk split tunnel; itu hanya merutekan subnet LAN lewat VPN |
+| IP publik berubah-ubah dan koneksi putus | Pastikan /ip cloud print menunjukkan ddns-enabled: yes dan update-time: yes; lebih baik pakai hostname DDNS di Endpoint |
+
+### Kalau WireGuard sudah berhasil, langkah berikutnya yang cocok adalah QoS / batas bandwidth tamu atau Monitoring & alert. Mau lanjut yang mana?
