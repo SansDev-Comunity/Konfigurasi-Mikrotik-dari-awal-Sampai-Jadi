@@ -135,4 +135,12 @@ Tips:
 # Troubleshooting cepat
 
 | **Gejala** | **Solusi** |
-|
+| :--- | :--- |
+| Test Telegram gagal | Cek token/chat ID, /ping api.telegram.org, jam/NTP, coba check-certificate=no |
+| Alert WAN tidak masuk saat kabel dicabut | Interval 30s + timeout 1s; tunggu cukup lama; cek script down-script tidak salah kutip |
+| Alert masuk tapi status terbalik | Cek up-script vs down-script; up = pulih, down = putus |
+| Alert LAN masuk sendiri saat sepi | Perangkat sleep/hemat daya atau mati sesaat; perbesar interval atau pakai tcp-conn ke port layanan |
+| Router reboot, tidak ada alert | rt	Wajar — untuk kasus ini pakai monitoring eksternal (langkah 7) |
+| Log hilang setelah reboot | Tambahkan remote syslog (langkah 6) |
+
+Setelah monitoring jalan, langkah berikutnya yang cocok: DNS filter (AdGuard/NextDNS) untuk blokir iklan/malware, atau backup offsite + dokumentasi. Mau lanjut yang mana?
