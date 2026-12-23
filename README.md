@@ -5,5 +5,6 @@ Berikut panduan step-by-step konfigurasi mikrotik dari nol sampai internet jalan
 
 ### Topologi Yang di Pakai
 
--Ether 1 = WAN (ke modem ONT/ISP) <br>
--Ether 2 =
+1. Ether 1 = WAN (ke modem ONT/ISP) <br>
+2. Ether 2 - ether 5 + Wifi = LAN digabung ke bridge-lan <br>
+3. IP LAN = 192.168.88.1/24
