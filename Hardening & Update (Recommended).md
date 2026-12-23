@@ -163,4 +163,71 @@ Pastikan:
 - NAT masquerade masih mengarah ke interface WAN yang benar. <br>
 - Tidak ada port forwarding (dst-nat) yang tidak Anda buat sendiri. <br>
 Opsional, aktifkan proteksi SYN flood: <br>
-/ip settings set tcp-syncookies=yes 
+/ip settings set tcp-syncookies=yes
+
+Proteksi brute force SSH/Winbox (opsional) <br>
+
+Kalau ingin melindungi dari percobaan login berulang, tambahkan aturan berikut lalu geser ke urutan paling atas di chain input (drag di Winbox): <br>
+
+/ip firewall filter <br>
+add chain=input protocol=tcp dst-port=22,8291 connection-state=new src-address-list=ssh_stage3 action=add-src-to-address-list address-list=ssh_blacklist address-list-timeout=1w comment="Brute force stage 3" <br>
+add chain=input protocol=tcp dst-port=22,8291 connection-state=new src-address-list=ssh_stage2 action=add-src-to-address-list address-list=ssh_stage3 address-list-timeout=1m comment="Brute force stage 2" <br>
+add chain=input protocol=tcp dst-port=22,8291 connection-state=new src-address-list=ssh_stage1 action=add-src-to-address-list address-list=ssh_stage2 address-list-timeout=1m comment="Brute force stage 1" <br>
+add chain=input protocol=tcp dst-port=22,8291 connection-state=new action=add-src-to-address-list address-list=ssh_stage1 address-list-timeout=1m comment="Brute force track" <br>
+add chain=input protocol=tcp dst-port=22,8291 connection-state=new src-address-list=ssh_blacklist action=drop comment="Drop brute force" <br>
+
+# 5. IPv6 (opsional)
+   
+Jika ISP tidak memberikan IPv6 dan Anda tidak memakainya, bisa dinonaktifkan untuk mengurangi permukaan serangan: <br>
+/ipv6 settings set disable-ipv6=yes <br>
+Jika memakai IPv6, wajib buat firewall IPv6 juga — jangan biarkan IPv6 terbuka tanpa filter. Kalau ragu, cek dulu: <br>
+/ipv6 address print <br>
+
+# 6. Backup otomatis
+   
+Buat jadwal backup harian jam 03:00: <br>
+
+/system scheduler add name=backup-harian start-time=03:00:00 interval=1d on-event="/system backup save name=backup-harian" <br>
+
+Cek: <br>
+
+/system scheduler print <br>
+/file print <br>
+
+Salin backup-harian.backup dan file export ke PC/cloud secara berkala. File backup berisi konfigurasi sensitif, simpan di tempat aman. <br>
+Export konfigurasi non-rahasia: <br>
+/export file=hardening-selesai
+
+# 7. Verifikasi akhir
+
+/ping 8.8.8.8 <br>
+/ping google.com <br>
+/ip firewall filter print <br>
+/ip firewall nat print <br>
+/ip service print <br>
+/interface list member print <br>
+
+# Tes dari perangkat lain:
+
+1. Dari LAN: browsing, buka Winbox ke 192.168.88.1 → harus bisa. <br>
+2. Dari luar (HP pakai data seluler, bukan WiFi): coba akses IP publik ke port 8291/22 atau ping → harus gagal/timeout. <br>
+3. Drone/WiFi guest belum ada — nanti kita tambahkan terpisah. <br>
+   
+Jika semua lolos:
+
+/system backup save name=hardening-ok <br>
+/export file=hardening-ok <br>
+Lalu matikan Safe Mode. <br>
+
+# Checklist hardening
+
+- ☐ RouterOS & firmware sudah versi terbaru <br>
+- ☐ Akun admin baru aktif, akun admin bawaan nonaktif <br>
+- ☐ Telnet/FTP/HTTP/API mati, Winbox/SSH hanya dari LAN <br>
+- ☐ Interface list LAN/WAN dibuat <br>
+- ☐ MAC server & discovery dibatasi ke LAN <br>
+- ☐ Firewall input/forward benar, NAT masih jalan <br>
+- ☐ IPv6 ditangani (dimatikan atau difilter) <br>
+- ☐ Backup otomatis jalan <br>
+- ☐ Akses dari luar sudah dites gagal <br>
+Kalau ada langkah yang error atau bingung di bagian tertentu, kirim output perintahnya — nanti saya bantu sesuaikan dengan kondisi perangkat Anda. Setelah ini selesai, langkah berikutnya yang cocok: Guest WiFi terpisah atau WireGuard VPN.
