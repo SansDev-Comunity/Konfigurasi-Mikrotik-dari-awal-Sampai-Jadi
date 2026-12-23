@@ -96,7 +96,7 @@ Verifikasi versi: <br>
 
 # 2. Amankan akun
 
-Buat akun admin baru, lalu tes login sebelum menonaktifkan admin bawaan: <br
+Buat akun admin baru, lalu tes login sebelum menonaktifkan admin bawaan: <br>
 /user add name=admin-anda group=full password="PasswordSangatKuat" <br>
 /user print <br>
 
@@ -111,29 +111,56 @@ Jangan menonaktifkan admin sebelum akun baru benar-benar berhasil login.
 
 # 3. Batasi layanan manajemen
 
-Pastikan hanya LAN yang bisa mengakses router:
-/ip service disable telnet,ftp,www,api,api-ssl
-/ip service set winbox address=192.168.88.0/24
-/ip service set ssh address=192.168.88.0/24
-/ip service print
-Jika nanti ada VLAN terpisah, tambahkan subnet VLAN tersebut ke address Winbox/SSH (dipisah koma).
-Buat interface list LAN/WAN untuk memudahkan pengaturan berikutnya:
-/interface list add name=LAN
-/interface list add name=WAN
+Pastikan hanya LAN yang bisa mengakses router: <br>
+/ip service disable telnet,ftp,www,api,api-ssl <br>
+/ip service set winbox address=192.168.88.0/24 <br>
+/ip service set ssh address=192.168.88.0/24 <br>
+/ip service print <br>
+Jika nanti ada VLAN terpisah, tambahkan subnet VLAN tersebut ke address Winbox/SSH (dipisah koma). <br>
+Buat interface list LAN/WAN untuk memudahkan pengaturan berikutnya: <br>
+/interface list add name=LAN <br>
+/interface list add name=WAN <br>
 
-/interface list member add list=LAN interface=bridge-lan
-/interface list member add list=WAN interface=ether1
-Jika WAN memakai PPPoE, ganti ether1 dengan pppoe-out1. Cek dengan /interface list member print.
-Batasi akses MAC dan discovery hanya dari LAN:
-/ip neighbor discovery-settings set discover-interface-list=LAN
-/tool mac-server set allowed-interface-list=LAN
-/tool mac-server mac-winbox set allowed-interface-list=LAN
-Matikan layanan yang tidak perlu:
-/tool bandwidth-server set enabled=no
-/ip cloud set ddns-enabled=no update-time=no
-ip cloud hanya dinonaktifkan jika tidak memakai DDNS MikroTik/Back To Home VPN. Kalau nanti butuh akses remote, aktifkan lagi atau pakai WireGuard.
-Nonaktifkan server yang tidak terpakai jika ada (opsional):
-/ip proxy print
-/ip upnp print
-/ip smb print
+/interface list member add list=LAN interface=bridge-lan <br>
+/interface list member add list=WAN interface=ether1 <br>
+Jika WAN memakai PPPoE, ganti ether1 dengan pppoe-out1. Cek dengan /interface list member print. <br>
+Batasi akses MAC dan discovery hanya dari LAN: <br>
+/ip neighbor discovery-settings set discover-interface-list=LAN <br>
+/tool mac-server set allowed-interface-list=LAN <br>
+/tool mac-server mac-winbox set allowed-interface-list=LAN <br>
+Matikan layanan yang tidak perlu: <br>
+/tool bandwidth-server set enabled=no <br>
+/ip cloud set ddns-enabled=no update-time=no <br>
+ip cloud hanya dinonaktifkan jika tidak memakai DDNS MikroTik/Back To Home VPN. Kalau nanti butuh akses remote, aktifkan lagi  <br> atau pakai WireGuard. <br>
+Nonaktifkan server yang tidak terpakai jika ada (opsional): <br>
+/ip proxy print <br>
+/ip upnp print <br>
+/ip smb print <br>
 Hapus/nonaktifkan bila muncul dan tidak dibutuhkan.
+
+4. Pastikan firewall sudah benar
+
+Cek aturan yang ada:
+
+/ip firewall filter print <br>
+/ip firewall nat print <br>
+
+Aturan minimal yang harus ada (sesuaikan ether1 dengan pppoe-out1 bila PPPoE): <br>
+
+/ip firewall filter <br>
+add chain=input action=accept connection-state=established,related comment="Established/Related" <br>
+add chain=input action=accept protocol=icmp comment="ICMP" <br>
+add chain=input action=accept in-interface=bridge-lan comment="Akses dari LAN" <br>
+add chain=input action=drop in-interface=ether1 comment="Drop dari WAN" <br>
+
+add chain=forward action=accept connection-state=established,related comment="Established/Related" <br>
+add chain=forward action=drop connection-state=invalid comment="Drop invalid" <br>
+add chain=forward action=accept in-interface=bridge-lan out-interface=ether1 comment="LAN ke WAN" <br>
+add chain=forward action=drop comment="Drop sisanya" <br>
+
+Pastikan:
+- Rule drop dari WAN ada di chain input. <br>
+- NAT masquerade masih mengarah ke interface WAN yang benar. <br>
+- Tidak ada port forwarding (dst-nat) yang tidak Anda buat sendiri. <br>
+Opsional, aktifkan proteksi SYN flood: <br>
+/ip settings set tcp-syncookies=yes 
