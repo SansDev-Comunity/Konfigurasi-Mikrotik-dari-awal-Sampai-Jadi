@@ -31,7 +31,7 @@ Jika ada, nonaktifkan:
 # 2. Konfigurasi angka contoh (WAN 50/10)
 
 | **Kebutuhan** | **Upload** | **Download** | **	Keterangano** |		
-| :--- | :--- |
+| :--- | :--- | :--- | :--- |
 | LAN utama |	9M | 45M | 90% WAN, sisakan 10% untuk kelancaran |
 | Tamu total | 3M | 15M | Batas total semua tamu |
 | Tamu per perangkat | 3M | 15M | Pakai PCQ agar adil saat banyak tamu |
