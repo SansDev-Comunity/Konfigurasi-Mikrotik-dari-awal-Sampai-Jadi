@@ -51,7 +51,7 @@ Karena sebelumnya Winbox/SSH dibatasi, tambahkan subnet VPN ke alamat yang diizi
 
 Sesuaikan 192.168.88.0/24 dengan alamat yang sudah Anda pakai. Jangan tambahkan subnet tamu 192.168.89.0/24 ke Winbox/SSH.
 
-3. Atur firewall
+# 3. Atur firewall
    
 a. Buka port WireGuard di WAN
 /ip firewall filter add chain=input action=accept protocol=udp dst-port=13231 in-interface-list=WAN comment="WireGuard UDP"
@@ -69,7 +69,9 @@ Catatan:
 Cek ulang:
 /ip firewall filter print
 /ip firewall nat print
-4. Siapkan endpoint publik / DDNS
+
+# 4. Siapkan endpoint publik / DDNS
+
 Kalau IP publik Anda statis, pakai IP publik itu langsung.
 Kalau dinamis, aktifkan kembali IP Cloud MikroTik:
 /ip cloud set ddns-enabled=yes update-time=yes
@@ -80,7 +82,9 @@ Bandingkan public-address di /ip cloud print dengan IP yang ada di /ip address p
 - Jika sama → aman, langsung bisa.
 - Jika berbeda dan IP WAN router privat (192.168.x.x, 10.x.x.x): modem ISP dalam mode router. Solusi: jadikan modem bridge, atau buka/forward UDP 13231 di modem ke IP WAN MikroTik.
 - Jika IP WAN 100.64.x.x dan publik berbeda → kemungkinan CGNAT. WireGuard direct tidak bisa masuk. Opsi: minta IP publik ke ISP, atau gunakan alternatif seperti Back To Home VPN (RouterOS baru) / Tailscale / ZeroTier.
-5. Buat peer untuk perangkat klien
+  
+# 5. Buat peer untuk perangkat klien
+
 Install WireGuard di HP/laptop. Buat tunnel baru → pilih Create from scratch / Add empty tunnel (jangan import). Aplikasi akan membuat key pair otomatis.
 1. Nama: hp-android (atau laptop)
 2. Copy Public key milik klien.
