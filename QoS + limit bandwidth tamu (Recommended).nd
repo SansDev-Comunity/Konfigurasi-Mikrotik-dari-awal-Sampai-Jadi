@@ -2,3 +2,10 @@
 
 ## Prioritaskan trafik kerja/meeting dan batasi kecepatan tamu agar tidak mengganggu jaringan utama.
 
+Oke, kita atur QoS + limit bandwidth. Kita pakai Simple Queue + PCQ supaya:
+
+- Tamu dibatasi total dan adil per perangkat.
+- Jaringan utama diprioritaskan di atas tamu.
+- Perangkat kerja bisa diberi prioritas lebih tinggi.
+- Perangkat hiburan bisa dibatasi.
+⚠️ Semua angka di bawah adalah contoh untuk WAN 50 Mbps download / 10 Mbps upload. Ganti sesuai hasil speedtest Anda. Format limit selalu upload/download.
