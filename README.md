@@ -175,7 +175,7 @@ atau via Winbox: Files → drag file backup → System > Backup > Restore.
 
 
 | Gejala | Cek | 
-| :--- | :--- | :--- |
+| :--- | :--- |
 | Klien tidak dapat IP | /ip dhcp-server print, pastikan interface benar dan disabled=no |
 | Dapat IP tapi tidak bisa internet | /ip route print, pastikan ada default route 0.0.0.0/0 |
 | Ping 8.8.8.8 dari router gagal | Cek WAN: /ip dhcp-client print atau /interface pppoe-client monitor pppoe-out1 |
@@ -184,3 +184,15 @@ atau via Winbox: Files → drag file backup → System > Backup > Restore.
 | PPPoE tidak connect | Cek user/password, kabel ke modem, dan /log print |
 | WiFi tidak muncul | Pastikan interface WiFi disabled=no dan sudah jadi member bridge-lan |
 | Tidak bisa akses router dari LAN | Pastikan IP 192.168.88.1/24 ada di bridge-lan dan firewall mengizinkan in-interface=bridge-lan |
+
+Perintah diagnosa berguna:
+
+/log print
+/interface print
+/ip address print
+/ip route print
+/ip firewall nat print
+/ip firewall filter print
+/ip dhcp-server lease print
+/tool traceroute 8.8.8.8
+Kalau Anda beri tahu tipe perangkat MikroTik dan jenis koneksi ISP (DHCP/PPPoE/static, ada VLAN atau tidak), saya bisa buatkan skrip lengkap yang siap copy-paste sesuai perangkat Anda.
