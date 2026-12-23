@@ -27,3 +27,14 @@ Pastikan tidak ada FastTrack (FastTrack melewati antrean QoS):
 Jika ada, nonaktifkan:
 
 /ip firewall filter disable [find action=fasttrack-connection]
+
+# 2. Konfigurasi angka contoh (WAN 50/10)
+
+| **Kebutuhan** | **Upload** | | **Download** | | **	Keterangano** |		
+| :--- | :--- |
+| LAN utama |	9M | 45M | 90% WAN, sisakan 10% untuk kelancaran |
+| Tamu total | 3M | 15M | Batas total semua tamu |
+| Tamu per perangkat | 3M | 15M | Pakai PCQ agar adil saat banyak tamu |
+| Laptop kerja | min 1M / max 9M | min 4M / max 45M | Prioritas tertinggi |
+| Smart TV/hiburan | 1M | 18M | Prioritas rendah |
+
