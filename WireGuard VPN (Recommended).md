@@ -94,3 +94,72 @@ Untuk perangkat kedua, gunakan key berbeda dan IP berbeda:
 /interface wireguard peers add interface=wg0 public-key="PUBLIC_KEY_KLIEN_2" allowed-address=10.10.10.3/32 comment="laptop"
 /interface wireguard peers print
 Alternatif lewat Winbox: Interfaces → WireGuard → Peers → +, isi Interface wg0, Public Key klien, Allowed Address 10.10.10.2/32.
+
+# 6. Isi konfigurasi di aplikasi WireGuard
+   
+Di aplikasi klien, isi:
+
+| Field | Nilai | 
+| :--- | :--- |
+
+| Address |	10.10.10.2/32 (sesuai IP di peer) |
+| Listen port |	kosongkan |
+| MTU	| 1420 (kalau bermasalah coba 1380) |
+| DNS |	192.168.88.1 |
+| Endpoint |	dns-name-anda.sn.mynetname.net:13231 atau IP_PUBLIK:13231 |
+| Persistent keepalive |	25 |
+| Allowed IPs |	Split tunnel: 192.168.88.0/24, 10.10.10.0/24 <br> Full tunnel: 0.0.0.0/0 |
+
+Keterangan:
+- Split tunnel → hanya akses LAN/router/NAS yang lewat VPN; internet HP tetap pakai data seluler. Cocok untuk akses perangkat rumah.
+- Full tunnel → semua internet lewat koneksi rumah. Pastikan router memang ingin dijadikan jalur internet.
+- Isi Public Key router di field peer pada aplikasi klien.
+- Jika IPv6 di router dinonaktifkan, jangan masukkan ::/0 di Allowed IPs full tunnel.
+Simpan lalu aktifkan tunnel.
+
+# 7. Uji koneksi
+   
+Sambungkan klien lewat data seluler (matikan WiFi rumah), lalu nyalakan WireGuard. <br>
+
+Dari router: <br>
+
+/interface wireguard peers print <br> 
+/interface wireguard peers print detail <br>
+/ping 10.10.10.2 <br>
+
+Dari klien:
+
+ping 10.10.10.1 <br>
+ping 192.168.88.1 <br>
+
+Lalu:
+
+- Buka Winbox ke 192.168.88.1 dari laptop klien → harus bisa masuk. <br>
+- Akses NAS/printer/CCTV LAN → harus bisa. <br>
+- Browsing internet tetap jalan. <br>
+- Jika full tunnel, cek IP publik Anda di browser → harus IP rumah/ISP Anda. <br>
+  
+Cek juga dari jaringan utama: 
+
+- SSID tamu HomeGuest tetap tidak bisa mengakses LAN dan Winbox. <br>
+- Winbox/SSH dari internet langsung tetap gagal/timeout. <br>
+  
+# 8. Backup dan keamanan
+   
+/system backup save name=wireguard-ok <br>
+/export file=wireguard-ok <br>
+
+Lalu matikan Safe Mode.
+Tips keamanan:
+
+- Satu key pair per perangkat; jangan berbagi key antar perangkat. <br>
+- Cabut akses perangkat dengan menghapus peer-nya: <br>
+  
+/interface wireguard peers remove [find comment="hp-android"] <br>
+
+- Nonaktifkan sementara: <br>
+  
+/interface wireguard peers disable [find comment="hp-android"] <br>
+
+- Jangan buka Winbox/SSH/HTTP ke WAN; cukup UDP 13231. <br>
+- Backup berisi private key WireGuard — simpan file backup di tempat aman. <br>
