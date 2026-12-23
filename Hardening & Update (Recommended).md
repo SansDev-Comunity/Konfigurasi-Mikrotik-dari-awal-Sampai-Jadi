@@ -96,9 +96,9 @@ Verifikasi versi: <br>
 
 # 2. Amankan akun
 
-Buat akun admin baru, lalu tes login sebelum menonaktifkan admin bawaan:
-/user add name=admin-anda group=full password="PasswordSangatKuat"
-/user print
+Buat akun admin baru, lalu tes login sebelum menonaktifkan admin bawaan: <br
+/user add name=admin-anda group=full password="PasswordSangatKuat" <br>
+/user print <br>
 
 1. Buka sesi Winbox/SSH baru.
 2. Login dengan admin-anda.
@@ -108,3 +108,32 @@ Buat akun admin baru, lalu tes login sebelum menonaktifkan admin bawaan:
 Opsional, buat akun read-only untuk monitoring:
 /user add name=monitor group=read password="PasswordMonitoring"
 Jangan menonaktifkan admin sebelum akun baru benar-benar berhasil login.
+
+# 3. Batasi layanan manajemen
+
+Pastikan hanya LAN yang bisa mengakses router:
+/ip service disable telnet,ftp,www,api,api-ssl
+/ip service set winbox address=192.168.88.0/24
+/ip service set ssh address=192.168.88.0/24
+/ip service print
+Jika nanti ada VLAN terpisah, tambahkan subnet VLAN tersebut ke address Winbox/SSH (dipisah koma).
+Buat interface list LAN/WAN untuk memudahkan pengaturan berikutnya:
+/interface list add name=LAN
+/interface list add name=WAN
+
+/interface list member add list=LAN interface=bridge-lan
+/interface list member add list=WAN interface=ether1
+Jika WAN memakai PPPoE, ganti ether1 dengan pppoe-out1. Cek dengan /interface list member print.
+Batasi akses MAC dan discovery hanya dari LAN:
+/ip neighbor discovery-settings set discover-interface-list=LAN
+/tool mac-server set allowed-interface-list=LAN
+/tool mac-server mac-winbox set allowed-interface-list=LAN
+Matikan layanan yang tidak perlu:
+/tool bandwidth-server set enabled=no
+/ip cloud set ddns-enabled=no update-time=no
+ip cloud hanya dinonaktifkan jika tidak memakai DDNS MikroTik/Back To Home VPN. Kalau nanti butuh akses remote, aktifkan lagi atau pakai WireGuard.
+Nonaktifkan server yang tidak terpakai jika ada (opsional):
+/ip proxy print
+/ip upnp print
+/ip smb print
+Hapus/nonaktifkan bila muncul dan tidak dibutuhkan.
