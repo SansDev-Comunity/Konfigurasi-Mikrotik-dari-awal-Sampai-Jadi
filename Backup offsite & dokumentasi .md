@@ -193,4 +193,40 @@ Template inventaris
 
 Buat catatan setiap perubahan:
 
+| Tanggal |	Perubahan |	Oleh |	Rollback |
+| :--- | :--- |  :--- | :--- |
+| 2026-12-23 |	Pasang DNS filter NextDNS |	Admin |	/ip dns set use-doh-server="" servers=1.1.1.1,8.8.8.8 |
+| 2026-12-23 |	Jadwal upload backup ke NAS |	Admin	| Hapus scheduler backup-offsite |
+
+# 8. Rutinitas perawatan
+
+| Frekuensi |	Kegiatan |
 | :--- | :--- |
+| Harian (otomatis) |	Backup lokal 03:00, upload NAS 03:15 |
+| Mingguan |	Cek /file print, /system scheduler print, apakah file backup NAS terupdate |
+| Bulanan |	Cek /system resource print, /system health print, /log print, lease DHCP, user admin, peer WireGuard, koneksi Netwatch |
+| Bulanan |	Cek update RouterOS (/system package update check-for-updates), backup dulu sebelum update |
+| 3–6 bulan |	Uji restore, review aturan firewall/NAT/queue, update password WiFi bila perlu, perbarui dokumentasi |
+| Setelah perubahan besar |	Buat backup, export, update change log |
+
+Perintah cek cepat:
+
+/file print
+/system scheduler print
+/system script print
+/system resource print
+/system health print
+/interface wireguard peers print
+/ip dhcp-server lease print
+/log print
+
+# 9. Simpan hasil konfigurasi operasional
+
+/system backup save name=operasional-ok
+/export file=operasional-ok
+
+Salin backup-harian.backup dan config-harian.rsc ke NAS, lalu matikan Safe Mode.
+
+Dengan ini siklus lengkap sudah tertutup: instalasi → hardening → isolasi tamu → VPN → QoS → monitoring → DNS filter → backup & dokumentasi.
+
+Kalau Anda punya NAS/cloud tertentu (Synology, TrueNAS, Google Drive, dll.) atau ingin nama file backup bertanggal otomatis, sebutkan saja — saya bisa sesuaikan script dan alur sinkronisasinya.
