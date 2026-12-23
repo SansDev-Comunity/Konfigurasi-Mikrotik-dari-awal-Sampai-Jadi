@@ -171,4 +171,4 @@ Simpan file backup ke PC. Untuk restore nanti:
 /system backup load name=backup-awal
 atau via Winbox: Files → drag file backup → System > Backup > Restore.
 
-# Triubleshooting cepat
+# Troubleshooting cepat
