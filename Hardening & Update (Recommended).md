@@ -33,3 +33,22 @@ Tambahan:
 - Buat user cadangan selain admin.
 - Aktifkan SSH key, nonaktifkan password login jika perlu.
 - Blokir akses DNS/DHCP liar dari LAN bila jaringan lebih besar.
+
+# 3. Optimasi WiFi & jaringan
+
+- Set country = Indonesia, pilih channel yang tidak ramai.
+- 2.4 GHz: lebar kanal 20 MHz; 5 GHz: 40/80 MHz sesuai kondisi.
+- Aktifkan WPA2/WPA3, matikan WPS.
+- Buat DHCP static lease untuk printer, NAS, CCTV, kamera.
+- Aktifkan DNS cache dan filter (opsional AdGuard/NextDNS).
+- Atur QoS/Simple Queue jika ada yang suka download besar/streaming.
+
+# 4. Fitur lanjutan sesuai kebutuhan
+
+- Guest WiFi terpisah — SSID tamu tidak bisa akses perangkat LAN.
+- WireGuard VPN — akses jaringan rumah/kantor dari luar tanpa membuka port ke publik.
+- Port Forwarding — untuk CCTV/NAS/server, wajib dibatasi firewall.
+- Hotspot — untuk kafe/hotel dengan voucher.
+- CAPsMAN — kalau punya beberapa AP MikroTik.
+- Failover / load balancing — jika ada 2 ISP.
+- Monitoring — SNMP/Zabbix/The Dude, atau Netwatch kirim alert ke Telegram/email.
