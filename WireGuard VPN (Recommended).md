@@ -99,7 +99,7 @@ Alternatif lewat Winbox: Interfaces → WireGuard → Peers → +, isi Interface
    
 Di aplikasi klien, isi:
 
-| Field | Nilai | 
+| **Field** | **Nilai** | 
 | :--- | :--- |
 | Address |	10.10.10.2/32 (sesuai IP di peer) |
 | Listen port |	kosongkan |
