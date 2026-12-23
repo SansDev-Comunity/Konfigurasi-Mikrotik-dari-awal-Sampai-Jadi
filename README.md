@@ -172,3 +172,15 @@ Simpan file backup ke PC. Untuk restore nanti:
 atau via Winbox: Files → drag file backup → System > Backup > Restore.
 
 # Troubleshooting cepat
+
+
+| Gejala | Cek | 
+| :--- | :--- | :--- |
+| Klien tidak dapat IP | /ip dhcp-server print, pastikan interface benar dan disabled=no |
+| Dapat IP tapi tidak bisa internet | /ip route print, pastikan ada default route 0.0.0.0/0 |
+| Ping 8.8.8.8 dari router gagal | Cek WAN: /ip dhcp-client print atau /interface pppoe-client monitor pppoe-out1 |
+| Ping IP jalan, domain gagal | /ip dns print, /ping google.com |
+| Internet putus setelah firewall | Cek urutan rule /ip firewall filter print dan pastikan NAT masquerade benar interface-nya |
+| PPPoE tidak connect | Cek user/password, kabel ke modem, dan /log print |
+| WiFi tidak muncul | Pastikan interface WiFi disabled=no dan sudah jadi member bridge-lan |
+| Tidak bisa akses router dari LAN | Pastikan IP 192.168.88.1/24 ada di bridge-lan dan firewall mengizinkan in-interface=bridge-lan |
