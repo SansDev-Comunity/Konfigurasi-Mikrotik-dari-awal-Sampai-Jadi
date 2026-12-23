@@ -38,3 +38,9 @@ Jika ada, nonaktifkan:
 | Laptop kerja | min 1M / max 9M | min 4M / max 45M | Prioritas tertinggi |
 | Smart TV/hiburan | 1M | 18M | Prioritas rendah |
 
+# 3. Buat tipe antrean PCQ untuk tamu
+   
+/queue type add name=pcq-upload-guest kind=pcq pcq-classifier=src-address pcq-rate=3M
+/queue type add name=pcq-download-guest kind=pcq pcq-classifier=dst-address pcq-rate=15M
+
+PCQ di sini membuat pembagian adil antar-IP tamu: satu tamu bisa memakai jatah penuh saat sendiri, saat banyak tamu otomatis dibagi rata.
