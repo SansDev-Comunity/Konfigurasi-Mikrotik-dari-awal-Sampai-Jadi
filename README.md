@@ -100,3 +100,14 @@ Cek koneksi dari router:
 Jika ping 8.8.8.8 berhasil, berarti WAN sudah benar. Untuk PPPoE, cek status:
 /interface pppoe-client monitor pppoe-out1
 Harus connected.
+
+7. NAT (Masquerade)
+
+Agar semua perangkat LAN bisa keluar ke internet:
+
+- Jika WAN-nya DHCP/static di ether1:
+/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade
+- Jika WAN-nya PPPoE, gunakan nama interface PPPoE:
+/ip firewall nat add chain=srcnat out-interface=pppoe-out1 action=masquerade
+Cek:
+/ip firewall nat print
