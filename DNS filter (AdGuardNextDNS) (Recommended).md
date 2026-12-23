@@ -117,3 +117,27 @@ Cek counter redirect:
 Jika memakai NextDNS, buka dashboard → Analytics/Logs untuk melihat query dari router dan memastikan DoH aktif. Tambah domain yang ingin dikecualikan/diblokir dari dashboard.
 
 # 6. Troubleshooting
+
+| **Gejala** | **Solusi** |
+| :--- | :--- |
+| Internet mati setelah ganti DNS | Cek /ping 1.1.1.1, /ip dns print, /log print. Rollback sementara ke servers=1.1.1.1,8.8.8.8 use-doh-server="" lalu flush |
+| NextDNS DoH tidak jalan | Cek ID profil benar, koneksi internet, jam router (NTP), coba verify-doh-cert=no, cek /log print |
+| Iklan masih muncul | Browser/HP pakai Secure DNS/DoH; nonaktifkan, atau cek apakah redirect NAT aktif (/ip firewall nat print stats) |
+| Filter tidak jalan di tamu | Pastikan NAT redirect GUEST ada dan DHCP tamu dns-server=192.168.89.1 |
+| Situs tertentu tidak bisa dibuka | Kemungkinan diblokir daftar filter; tambahkan ke allowlist di dashboard NextDNS, atau ganti daftar yang kurang agresif |
+| DNS internal/domain kantor rusak | Jangan aktifkan redirect DNS untuk subnet/klien yang memakai DNS server internal; aturan redirect terlalu luas |
+| Lambat setelah aktif | Flush cache sekali, lalu tunggu cache terisi; jangan flush berulang |
+
+# 7. Backup & rollback
+
+/system backup save name=dnsfilter-ok
+/export file=dnsfilter-ok
+
+Rollback DNS upstream:
+
+/ip dns set use-doh-server="" servers=1.1.1.1,8.8.8.8
+/ip dns cache flush
+
+Lalu hapus aturan NAT ber-comment Paksa DNS ... dan rule Blokir DoT ... lewat Winbox/CLI.
+
+Kalau sudah, langkah terakhir yang paling matang adalah Backup offsite & dokumentasi operasional (backup otomatis ke luar router, prosedur restore, catatan IP/kredensial). Mau lanjut ke situ?
