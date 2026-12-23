@@ -111,3 +111,54 @@ Agar semua perangkat LAN bisa keluar ke internet:
 /ip firewall nat add chain=srcnat out-interface=pppoe-out1 action=masquerade
 Cek:
 /ip firewall nat print
+
+# 8. DNS
+
+/ip dns set allow-remote-requests=yes servers=1.1.1.1,8.8.8.8
+Tes resolusi DNS:
+/ping google.com
+Kalau berhasil, DNS sudah jalan.
+
+# 9. Firewall dasar
+
+Ini melindungi router dari akses luar, tapi LAN tetap bisa mengakses router dan internet.
+Ganti ether1 dengan pppoe-out1 jika memakai PPPoE.
+
+/ip firewall filter
+add chain=input action=accept connection-state=established,related comment="Established/Related"
+add chain=input action=accept protocol=icmp comment="ICMP"
+add chain=input action=accept in-interface=bridge-lan comment="Akses dari LAN"
+add chain=input action=drop in-interface=ether1 comment="Drop dari WAN"
+
+add chain=forward action=accept connection-state=established,related comment="Established/Related"
+add chain=forward action=drop connection-state=invalid comment="Drop invalid"
+add chain=forward action=accept in-interface=bridge-lan out-interface=ether1 comment="LAN ke WAN"
+add chain=forward action=drop comment="Drop sisanya"
+Jika memakai PPPoE, ganti in-interface=ether1 dan out-interface=ether1 pada aturan di atas menjadi pppoe-out1.
+
+# 11. Amankan akses manajemen
+
+Matikan layanan yang tidak perlu dan batasi akses hanya dari LAN:
+
+/ip service disable telnet,ftp,www,api,api-ssl
+/ip service set winbox address=192.168.88.0/24
+/ip service set ssh address=192.168.88.0/24
+Dengan firewall di langkah 9, akses dari WAN ke router sudah diblokir.
+
+# 12. Uji dari perangkat klien
+
+Sambungkan laptop/HP ke LAN atau WiFi HomeNet.
+Cek klien:
+
+- Mendapat IP 192.168.88.x
+- Gateway 192.168.88.1
+- DNS 192.168.88.1
+
+Tes:
+
+ping 192.168.88.1
+ping 8.8.8.8
+ping google.com
+Di Windows:
+ipconfig /all
+Jika ketiga ping berhasil, konfigurasi selesai. ✅
