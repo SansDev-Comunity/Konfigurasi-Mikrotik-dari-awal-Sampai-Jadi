@@ -161,3 +161,15 @@ Cek di router:
 /system backup save name=guest-wifi-ok <br>
 /export file=guest-wifi-ok <br>
 Matikan Safe Mode setelah semua tersimpan dan teruji.
+
+# Troubleshooting singkat
+
+| Masalah | Cek | 
+| :--- | :--- |
+| SSID HomeGuest tidak muncul | /interface print — pastikan interface guest running, master AP aktif; untuk paket wifi coba buat virtual AP lewat Winbox |
+| Tamu dapat IP tapi tidak bisa internet | Pastikan urutan firewall, GUEST/WAN list benar, dan NAT masquerade ke interface WAN |
+| Tamu masih bisa ping LAN | Pastikan rule drop in-interface-list=GUEST out-interface-list=LAN ada sebelum rule accept lainnya, dan interface guest hanya ada di bridge-guest |
+| DNS tamu gagal | Pastikan rule DNS UDP/TCP ada, /ip dns print menunjukkan allow-remote-requests=yes |
+| Interface guest tidak bisa dibuat | Cek /system package print, pastikan paket wireless atau wifi sesuai perangkat |
+
+### Kalau sudah berhasil, langkah berikutnya yang cocok: WireGuard VPN untuk akses remote, atau QoS untuk membatasi bandwidth tamu. Mau lanjut ke salah satunya?
