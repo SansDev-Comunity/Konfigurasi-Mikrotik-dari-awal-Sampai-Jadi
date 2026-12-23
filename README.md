@@ -67,3 +67,36 @@ Pastikan nama interface sesuai perangkat, misalnya ether1, ether2, wlan1 atau wi
 Sesuaikan jumlah port dengan perangkat Anda. Kalau interface tidak ada, perintah akan error — itu normal, lanjutkan yang tersedia.
 Beri IP gateway LAN:
 /ip address add address=192.168.88.1/24 interface=bridge-lan
+
+# 5. Buat DHCP Server untuk LAN
+/ip pool add name=lan-pool ranges=192.168.88.10-192.168.88.254
+
+/ip dhcp-server add name=dhcp-lan interface=bridge-lan address-pool=lan-pool lease-time=1d disabled=no
+
+/ip dhcp-server network add address=192.168.88.0/24 gateway=192.168.88.1 dns-server=192.168.88.1
+Cek:
+/ip dhcp-server print
+/ip dhcp-server lease print
+
+# 6. Konfigurasi WAN
+
+Pilih salah satu sesuai ISP.
+
+A. WAN DHCP (otomatis dari modem/ISP)
+/ip dhcp-client add interface=ether1 use-peer-dns=yes add-default-route=yes disabled=no
+
+B. WAN PPPoE
+/interface pppoe-client add name=pppoe-out1 interface=ether1 user="USER_PPPOE" password="PASS_PPPOE" add-default-route=yes use-peer-dns=yes disabled=no
+
+C. WAN IP Statis
+
+/ip address add address=IP_PUBLIK/24 interface=ether1
+/ip route add dst-address=0.0.0.0/0 gateway=GATEWAY_ISP
+/ip dns set servers=DNS_ISP1,DNS_ISP2
+Cek koneksi dari router:
+/ip address print
+/ip route print
+/ping 8.8.8.8
+Jika ping 8.8.8.8 berhasil, berarti WAN sudah benar. Untuk PPPoE, cek status:
+/interface pppoe-client monitor pppoe-out1
+Harus connected.
