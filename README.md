@@ -187,12 +187,15 @@ atau via Winbox: Files → drag file backup → System > Backup > Restore.
 
 Perintah diagnosa berguna:
 
-/log print
-/interface print
-/ip address print
-/ip route print
-/ip firewall nat print
-/ip firewall filter print
-/ip dhcp-server lease print
-/tool traceroute 8.8.8.8
-Kalau Anda beri tahu tipe perangkat MikroTik dan jenis koneksi ISP (DHCP/PPPoE/static, ada VLAN atau tidak), saya bisa buatkan skrip lengkap yang siap copy-paste sesuai perangkat Anda.
+/log print <br>
+/interface print <br>
+/ip address print <br>
+/ip route print <br>
+/ip firewall nat print <br>
+/ip firewall filter print <br>
+/ip dhcp-server lease print <br>
+/tool traceroute 8.8.8.8 <br>
+Kalau Anda beri tahu tipe perangkat MikroTik dan jenis koneksi ISP (DHCP/PPPoE/static, ada VLAN atau tidak), saya bisa buatkan <br> 
+skrip lengkap yang siap copy-paste sesuai perangkat Anda. <br>
+
+Mantap 👍 Kalau koneksi dasar sudah jalan, langkah berikutnya tergantung tujuan jaringan Anda. Urutan yang saya sarankan:
