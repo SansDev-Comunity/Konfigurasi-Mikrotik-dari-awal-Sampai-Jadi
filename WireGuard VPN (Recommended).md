@@ -1,0 +1,92 @@
+# WireGuard VPN (Recommended).
+## Buat akses remote aman ke LAN/router/NAS dari HP/laptop tanpa membuka Winbox ke publik.
+
+Oke, kita lanjut ke WireGuard VPN. Tujuannya: Anda bisa mengakses router dan perangkat LAN dari luar dengan aman, tanpa membuka Winbox/SSH ke internet.
+Desain:
+
+- Interface WireGuard: wg0, port UDP 13231
+- Subnet VPN: 10.10.10.0/24
+- Router: 10.10.10.1, klien pertama: 10.10.10.2
+- Split tunnel (hanya akses LAN) atau full tunnel (semua internet lewat rumah)
+- Winbox/SSH tetap tertutup dari WAN; hanya UDP WireGuard yang terbuka
+  
+# 1. Cek prasyarat
+   
+/system resource print
+/ip address print
+/interface pppoe-client print
+/ip firewall nat print
+
+Pastikan:
+
+- RouterOS v7 (WireGuard sudah bawaan)
+- WAN Anda PPPoE/DHCP/static, dan interface WAN sudah masuk ke interface list WAN (misalnya ether1 atau pppoe-out1)
+- Firewall Anda sudah memakai interface list LAN, GUEST, WAN
+  
+### Aktifkan Safe Mode lalu backup:
+
+/system backup save name=sebelum-wireguard
+/export file=sebelum-wireguard
+
+# 2. Buat interface WireGuard
+   
+/interface wireguard add name=wg0 listen-port=13231 mtu=1420
+/interface wireguard print detail <br>
+
+RouterOS otomatis membuat pasangan key. Catat Public Key router — lihat di Winbox Interfaces → WireGuard → double-click wg0, atau output terminal di atas.
+Jangan bagikan Private Key router. Public Key itulah yang nanti dimasukkan ke aplikasi klien.
+Beri IP VPN: <br>
+
+/ip address add address=10.10.10.1/24 interface=wg0 <br>
+
+Masukkan wg0 ke list LAN (karena VPN ini tepercaya):
+
+/interface list member add list=LAN interface=wg0 <br>
+/interface list member print <br>
+
+Karena sebelumnya Winbox/SSH dibatasi, tambahkan subnet VPN ke alamat yang diizinkan:
+
+/ip service set winbox address=192.168.88.0/24,10.10.10.0/24 <br>
+/ip service set ssh address=192.168.88.0/24,10.10.10.0/24 <br>
+
+Sesuaikan 192.168.88.0/24 dengan alamat yang sudah Anda pakai. Jangan tambahkan subnet tamu 192.168.89.0/24 ke Winbox/SSH.
+
+3. Atur firewall
+   
+a. Buka port WireGuard di WAN
+/ip firewall filter add chain=input action=accept protocol=udp dst-port=13231 in-interface-list=WAN comment="WireGuard UDP"
+Penting: aturan ini harus berada di atas rule Drop dari WAN / drop in-interface-list=WAN. Caranya di Winbox: IP → Firewall → Filter Rules, lalu drag rule WireGuard UDP ke atas rule drop WAN. Cek:
+/ip firewall filter print
+
+b. Izinkan VPN mengakses LAN
+
+/ip firewall filter add chain=forward action=accept in-interface=wg0 out-interface=bridge-lan comment="VPN ke LAN"
+Pindahkan rule ini agar berada sebelum rule Drop sisanya. Cek urutannya.
+Catatan:
+- Akses internet VPN tidak perlu NAT baru — rule masquerade out-interface WAN yang lama sudah berlaku untuk subnet 10.10.10.0/24.
+- Akses internet dari VPN juga sudah diizinkan oleh rule LAN ke WAN karena wg0 sudah masuk list LAN.
+- Kalau firewall Anda masih memakai in-interface=bridge-lan (bukan in-interface-list=LAN), sesuaikan rule input LAN dan forward LAN→WAN agar memakai in-interface-list=LAN.
+Cek ulang:
+/ip firewall filter print
+/ip firewall nat print
+4. Siapkan endpoint publik / DDNS
+Kalau IP publik Anda statis, pakai IP publik itu langsung.
+Kalau dinamis, aktifkan kembali IP Cloud MikroTik:
+/ip cloud set ddns-enabled=yes update-time=yes
+/ip cloud print
+Catat dns-name (contoh xxxxx.sn.mynetname.net). Endpoint VPN = <dns-name>:13231.
+Cek double NAT / CGNAT:
+Bandingkan public-address di /ip cloud print dengan IP yang ada di /ip address print / PPPoE.
+- Jika sama → aman, langsung bisa.
+- Jika berbeda dan IP WAN router privat (192.168.x.x, 10.x.x.x): modem ISP dalam mode router. Solusi: jadikan modem bridge, atau buka/forward UDP 13231 di modem ke IP WAN MikroTik.
+- Jika IP WAN 100.64.x.x dan publik berbeda → kemungkinan CGNAT. WireGuard direct tidak bisa masuk. Opsi: minta IP publik ke ISP, atau gunakan alternatif seperti Back To Home VPN (RouterOS baru) / Tailscale / ZeroTier.
+5. Buat peer untuk perangkat klien
+Install WireGuard di HP/laptop. Buat tunnel baru → pilih Create from scratch / Add empty tunnel (jangan import). Aplikasi akan membuat key pair otomatis.
+1. Nama: hp-android (atau laptop)
+2. Copy Public key milik klien.
+3. Di router, tambahkan peer:
+/interface wireguard peers add interface=wg0 public-key="PUBLIC_KEY_KLIEN" allowed-address=10.10.10.2/32 comment="hp-android"
+Untuk perangkat kedua, gunakan key berbeda dan IP berbeda:
+/interface wireguard peers add interface=wg0 public-key="PUBLIC_KEY_KLIEN_2" allowed-address=10.10.10.3/32 comment="laptop"
+/interface wireguard peers print
+Alternatif lewat Winbox: Interfaces → WireGuard → Peers → +, isi Interface wg0, Public Key klien, Allowed Address 10.10.10.2/32.
