@@ -240,3 +240,32 @@ Hapus objek uji yang tidak dipakai (misal Netwatch TES-ALERT), lalu backup:
 /system backup save name=audit-ok
 /export file=audit-ok
 Copy ke NAS dan perbarui dokumentasi/change log.
+
+/system backup save name=audit-ok
+/export file=audit-ok
+Copy ke NAS dan perbarui dokumentasi/change log.
+
+# Template laporan audit
+
+Area	Status	Catatan / Tindakan
+RouterOS & firmware	✅/❌	 
+Interface, IP, DHCP, route	 	 
+Firewall & urutan rule	 	 
+Layanan & akun admin	 	 
+Isolasi tamu	 	 
+WireGuard VPN	 	 
+QoS	 	 
+DNS filter	 	 
+Monitoring & alert	 	 
+Backup & restore	 	 
+Dokumentasi	 	 
+Tes eksternal
+
+# Prioritas perbaikan jika ada FAIL:
+
+1. 🔴 Kritikal: layanan manajemen terbuka ke WAN, tamu bisa akses LAN, urutan firewall salah, backup gagal.
+2. 🟠 Penting: DNS filter bisa di-bypass, QoS tidak bekerja, VPN tidak stabil.
+3. 🟡 Minor: dokumentasi belum update, alert berisik/flapping, tuning angka QoS.
+Setelah audit
+Jika semua PASS, jaringan sudah siap operasi normal. Jangan menambah fitur tanpa kebutuhan nyata. Lakukan rutinitas di dokumentasi (cek backup mingguan, review bulanan, uji restore 3–6 bulan, update RouterOS setelah backup).
+Kalau ada temuan FAIL, kirim output perintah yang gagal atau gejalanya — saya bantu diagnosis dan perbaiki sampai lolos. Setelah audit bersih, tersisa hanya fitur opsional sesuai kebutuhan: port forwarding aman, VLAN IoT, hotspot, CAPsMAN, atau failover 2 ISP.
