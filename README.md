@@ -155,10 +155,20 @@ Cek klien:
 - DNS 192.168.88.1
 
 Tes:
-
 ping 192.168.88.1
 ping 8.8.8.8
 ping google.com
 Di Windows:
 ipconfig /all
 Jika ketiga ping berhasil, konfigurasi selesai. ✅
+
+# 13. Backup konfigurasi
+Lakukan setelah semua berjalan:
+
+/system backup save name=backup-awal
+/export file=config-awal
+Simpan file backup ke PC. Untuk restore nanti:
+/system backup load name=backup-awal
+atau via Winbox: Files → drag file backup → System > Backup > Restore.
+
+# Triubleshooting cepat
