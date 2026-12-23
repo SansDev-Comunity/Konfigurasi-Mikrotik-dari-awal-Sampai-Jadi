@@ -101,7 +101,6 @@ Di aplikasi klien, isi:
 
 | Field | Nilai | 
 | :--- | :--- |
-
 | Address |	10.10.10.2/32 (sesuai IP di peer) |
 | Listen port |	kosongkan |
 | MTU	| 1420 (kalau bermasalah coba 1380) |
