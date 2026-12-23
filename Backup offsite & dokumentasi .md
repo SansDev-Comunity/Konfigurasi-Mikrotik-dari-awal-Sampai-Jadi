@@ -186,5 +186,4 @@ Internet/ISP
                                    │            └── CCTV/NVR
                                    │
                                    ├── bridge-guest (SSID HomeGuest) ── 192.168.89.0/24 (hanya internet)
-                                   └── wg0 WireGuard ── 10.10.10.0/24 (akses remote)
-                                   ```
+                                   └── wg0 WireGuard ── 10.10.10.0/24 (akses remote) ```
