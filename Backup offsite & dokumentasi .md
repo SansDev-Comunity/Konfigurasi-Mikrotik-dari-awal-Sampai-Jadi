@@ -160,23 +160,23 @@ Simpan dokumentasi di password manager/notes yang di-backup. Jangan tulis passwo
 Template inventaris
 
 | Kategori |	Isi yang dicatat |
-| | |
-Identitas	Nama jaringan, alamat/lokasi, nama pemilik
-Perangkat	Model MikroTik, serial, RouterOS versi, status garansi
-WAN/ISP	Nama ISP, jenis koneksi (PPPoE/DHCP/static), paket speed, kontak support, kredensial di password manager
-Modem/ONT	Merek/model, mode (bridge/route), IP admin, kredensial di password manager
-Alamat IP	LAN 192.168.88.0/24 gw .1, Guest 192.168.89.0/24 gw .1, VPN 10.10.10.0/24 gw .1
-Interface	ether1 WAN, ether2-5 LAN, bridge-lan, bridge-guest, wg0
-WiFi	SSID utama, SSID tamu, band, keamanan; password di password manager
-Perangkat statis	NAS, NVR, AP, printer, laptop kerja — nama, MAC, IP
-Layanan	Winbox/SSH (LAN hanya/VPN), WireGuard UDP 13231, DNS filter upstream
-Keamanan	Ringkasan aturan firewall/NAT, daftar admin, lokasi backup
-Backup	Jadwal, lokasi lokal/NAS/cloud, tanggal tes restore terakhir
-Maintenance	Tanggal update RouterOS terakhir, perubahan terakhir + cara rollback
+| :--- | :--- |
+| Identitas |	Nama jaringan, alamat/lokasi, nama pemilik |
+| Perangkat	 | Model MikroTik, serial, RouterOS versi, status garansi |
+| WAN/ISP |	Nama ISP, jenis koneksi (PPPoE/DHCP/static), paket speed, kontak support, kredensial di password manager |
+| Modem/ONT |	Merek/model, mode (bridge/route), IP admin, kredensial di password manager |
+| Alamat IP |	LAN 192.168.88.0/24 gw .1, Guest 192.168.89.0/24 gw .1, VPN 10.10.10.0/24 gw .1 |
+| Interface |	ether1 WAN, ether2-5 LAN, bridge-lan, bridge-guest, wg0 |
+| WiFi |	SSID utama, SSID tamu, band, keamanan; password di password manager |
+| Perangkat statis |	NAS, NVR, AP, printer, laptop kerja — nama, MAC, IP |
+| Layanan |	Winbox/SSH (LAN hanya/VPN), WireGuard UDP 13231, DNS filter upstream |
+| Keamanan |	Ringkasan aturan firewall/NAT, daftar admin, lokasi backup | 
+| Backup |	Jadwal, lokasi lokal/NAS/cloud, tanggal tes restore terakhir |
+| Maintenance |	Tanggal update RouterOS terakhir, perubahan terakhir + cara rollback |
 
 # Diagram sederhana
 
-Internet/ISP
+```Internet/ISP
     │
 [Modem/ONT] ── ether1 (WAN) ── MikroTik ── bridge-lan (ether2-5 + WiFi Utama)
                                    │            │
@@ -185,4 +185,4 @@ Internet/ISP
                                    │            └── CCTV/NVR
                                    │
                                    ├── bridge-guest (SSID HomeGuest) ── 192.168.89.0/24 (hanya internet)
-                                   └── wg0 WireGuard ── 10.10.10.0/24 (akses remote)
+                                   └── wg0 WireGuard ── 10.10.10.0/24 (akses remote)```
