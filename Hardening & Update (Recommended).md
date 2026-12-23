@@ -52,3 +52,59 @@ Tambahan:
 - CAPsMAN — kalau punya beberapa AP MikroTik.
 - Failover / load balancing — jika ada 2 ISP.
 - Monitoring — SNMP/Zabbix/The Dude, atau Netwatch kirim alert ke Telegram/email.
+  
+# 5. Perawatan rutin
+- Cek kesehatan: /system resource print, /system health print, /interface monitor-traffic
+- Review log: /log print
+- Backup sebelum update, update berkala saja (stabil > tergesa-gesa).
+- Dokumentasikan topologi, IP, dan kredensial.
+
+# Untuk jaringan rumah, prioritas biasanya: hardening + WiFi guest + WireGuard VPN.
+Untuk kantor/kafe, lanjut ke VLAN, QoS, hotspot, dan monitoring.
+Mau saya bantu susun langkah detail untuk yang mana?
+
+Oke, kita lanjut ke hardening + update dengan aman. Sebagian perintah mungkin sudah Anda jalankan sebelumnya — gunakan ini sebagai verifikasi dan penyempurnaan.
+⚠️ Aturan penting: sebelum mengubah firewall/manajemen, aktifkan Safe Mode di Winbox (tombol Safe Mode) atau tekan Ctrl+X di terminal. Kalau koneksi terputus, perubahan otomatis dibatalkan.
+
+# 0. Backup dulu & aktifkan Safe Mode
+/system backup save name=sebelum-hardening
+/export file=sebelum-hardening
+Lalu aktifkan Safe Mode.
+
+# 1. Set waktu & update RouterOS
+
+Waktu yang benar penting untuk log, sertifikat, dan update:
+/system clock set time-zone-name=Asia/Jakarta
+/system ntp client set enabled=yes servers=id.pool.ntp.org
+Cek internet lalu update:
+/ping 8.8.8.8
+
+/system package update set channel=stable <br>
+/system package update check-for-updates <br>
+/system package update print <br>
+Jika ada versi baru, install: <br>
+/system package update install <br>
+Router akan reboot otomatis (kalau tidak, jalankan /system reboot). Tunggu 2–5 menit sampai kembali online. <br>
+Setelah RouterOS terbaru terpasang, cek firmware RouterBOARD: <br>
+/system routerboard print <br>
+Kalau upgrade-firmware lebih tinggi dari current-firmware: <br>
+/system routerboard upgrade <br>
+/system reboot <br>
+Lewati langkah RouterBOARD jika perangkat Anda CHR/x86 (tidak punya menu routerboard). <br>
+Verifikasi versi: <br>
+/system resource print <br>
+
+# 2. Amankan akun
+
+Buat akun admin baru, lalu tes login sebelum menonaktifkan admin bawaan:
+/user add name=admin-anda group=full password="PasswordSangatKuat"
+/user print
+
+1. Buka sesi Winbox/SSH baru.
+2. Login dengan admin-anda.
+3. Pastikan semua menu bisa diakses.
+4. Baru nonaktifkan akun admin:
+/user disable admin
+Opsional, buat akun read-only untuk monitoring:
+/user add name=monitor group=read password="PasswordMonitoring"
+Jangan menonaktifkan admin sebelum akun baru benar-benar berhasil login.
