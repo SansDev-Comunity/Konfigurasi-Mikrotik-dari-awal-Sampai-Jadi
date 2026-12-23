@@ -198,4 +198,5 @@ Perintah diagnosa berguna:
 Kalau Anda beri tahu tipe perangkat MikroTik dan jenis koneksi ISP (DHCP/PPPoE/static, ada VLAN atau tidak), saya bisa buatkan <br> 
 skrip lengkap yang siap copy-paste sesuai perangkat Anda. <br>
 
+
 Mantap 👍 Kalau koneksi dasar sudah jalan, langkah berikutnya tergantung tujuan jaringan Anda. Urutan yang saya sarankan:
