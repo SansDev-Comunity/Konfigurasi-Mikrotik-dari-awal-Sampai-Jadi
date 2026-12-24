@@ -57,3 +57,23 @@ Layanan & akun (regresi):
 - ☐ /ip service print: Winbox/SSH tetap hanya 192.168.88.0/24,10.10.10.0/24 — tanpa subnet IoT
 - ☐ admin bawaan masih disabled; FastTrack kosong
 - ☐ /tool bandwidth-server disabled; IP Cloud/DDNS sesuai kondisi
+
+# 3. Uji matriks isolasi
+
+Gunakan perangkat nyata di tiap segmen.
+
+| Dari → Ke	| Harusnya |
+| :--- | :--- |
+| IoT → internet | ✅ boleh |
+| IoT → NAS/LAN 192.168.88.x |	❌ gagal |
+| IoT → tamu 192.168.89.x |	❌ gagal |
+| IoT → Winbox router 192.168.88.1 / 192.168.90.1 |	❌ gagal |
+| LAN → IoT 192.168.90.x (HTTP/app) |	✅ boleh |
+| Tamu → IoT 192.168.90.x	| ❌ gagal |
+| VPN → IoT 192.168.90.x	| ✅ boleh (karena LAN list mencakup wg0) |
+| Tamu → LAN/Winbox	| ❌ gagal (regresi) |
+| LAN → internet	| ✅ boleh (regresi) |
+
+Tes konfigurasi DNS IoT:
+- ☐ Set DNS manual 8.8.8.8 di perangkat IoT → doubleclick.net tetap diblokir (redirect DNS IoT + DNS filter)
+- ☐ Perangkat IoT tetap bisa resolve google.com dan layanan cloud
