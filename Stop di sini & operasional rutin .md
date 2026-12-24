@@ -4,14 +4,14 @@ Siap 👍 Berhenti di sini adalah keputusan yang tepat. Jaringan Anda sudah leng
 
 # Ringkasan kondisi akhir
 
-✅ WAN/LAN berjalan, DHCP LAN & tamu
-✅ Hardening RouterOS, akun & layanan diamankan
-✅ Guest WiFi terisolasi
-✅ WireGuard VPN untuk akses remote
-✅ QoS + batas bandwidth tamu
-✅ Monitoring & alert Telegram
-✅ DNS filter (AdGuard/NextDNS)
-✅ Backup lokal + offsite, dokumentasi, audit selesai
+✅ WAN/LAN berjalan, DHCP LAN & tamu <br>
+✅ Hardening RouterOS, akun & layanan diamankan <br>
+✅ Guest WiFi terisolasi <br>
+✅ WireGuard VPN untuk akses remote <br>
+✅ QoS + batas bandwidth tamu <br>
+✅ Monitoring & alert Telegram <br>
+✅ DNS filter (AdGuard/NextDNS) <br>
+✅ Backup lokal + offsite, dokumentasi, audit selesai <br>
 
 # Rutinitas operasional
 
