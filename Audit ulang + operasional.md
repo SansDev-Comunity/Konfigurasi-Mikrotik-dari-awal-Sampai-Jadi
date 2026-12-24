@@ -142,6 +142,7 @@ Perbaiki → ulangi bagian yang gagal → backup lagi.
 Setelah semua PASS, tidak ada lagi yang perlu dikonfigurasi. Jalankan jadwal rutin yang sudah ada:
 
 | Waktu |	Kegiatan |
+| :--- | :--- |
 | Harian otomatis |	Backup 03:00, upload 03:15 |
 | Mingguan |	Cek file backup di NAS, alert Telegram, sekilas /log print |
 | Bulanan |	Cek kesehatan router, lease DHCP (IoT/tamu/LAN), update RouterOS setelah backup |
