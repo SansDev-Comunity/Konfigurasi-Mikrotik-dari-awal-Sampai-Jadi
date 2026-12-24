@@ -77,3 +77,82 @@ Gunakan perangkat nyata di tiap segmen.
 Tes konfigurasi DNS IoT:
 - ☐ Set DNS manual 8.8.8.8 di perangkat IoT → doubleclick.net tetap diblokir (redirect DNS IoT + DNS filter)
 - ☐ Perangkat IoT tetap bisa resolve google.com dan layanan cloud
+
+Dari router:
+
+/ip firewall filter print stats
+/ip firewall nat print stats
+/ip dhcp-server lease print
+
+- ☐ Counter Blokir IoT ke LAN, IoT ke internet, LAN ke IoT, dan redirect DNS IoT bergerak saat diuji
+  
+# 4. Audit QoS & VPN (regresi)
+   
+/queue simple print
+/queue simple print stats
+/ip firewall filter print where action=fasttrack-connection
+/interface wireguard peers print detail
+
+- ☐ Tidak ada FastTrack aktif
+- ☐ Urutan antrean tetap: kerja → hiburan → lan-utama → guest-limit (dan iot-limit jika dibuat)
+- ☐ Speedtest LAN & tamu sesuai batas sebelumnya; laptop kerja tetap prioritas
+- ☐ Jika iot-limit dibuat: counter naik saat IoT dipakai; jika tidak dibuat: catat bahwa IoT belum dibatasi (itu pilihan)
+- ☐ WireGuard masih handshake dari data seluler; akses LAN tetap normal; akses IoT lewat VPN berhasil
+
+# 5. Audit monitoring, backup, dokumentasi
+
+/tool netwatch print
+/file print detail
+/system scheduler print
+/log print
+
+- ☐ Semua Netwatch up; tidak ada alert palsu beruntun
+- ☐ Bot Telegram masih merespons (tes /tool fetch ... sendMessage ...)
+- ☐ Scheduler backup 03:00 & upload 03:15 tetap aktif
+- ☐ Jalankan backup manual sekarang:
+  
+/system script run backup-lengkap
+/system script run upload-offsite
+
+- ☐ File backup-harian.backup dan config-harian.rsc baru & terunggah ke NAS
+- ☐ /log print: tidak ada error script/FTP/login
+- ☐ Dokumentasi diperbarui: SSID HomeIoT, subnet 192.168.90.0/24, interface bridge-iot/wlan-iot/wifi-iot, aturan IoT, keputusan
+  iot-limit  
+- ☐ Change log ditambah entri: “Tambah segmentasi IoT + audit ulang PASS”
+  
+# 6. Backup final
+   
+/system backup save name=iot-final
+/export file=iot-final
+
+Salin ke NAS/cloud, matikan Safe Mode.
+
+# 8. Jika ada temuan FAIL
+
+Prioritas perbaikan:
+
+1. 🔴 Kritikal: IoT masih bisa akses LAN/NAS, tamu bisa akses IoT, LAN utama jadi terganggu, backup gagal.
+2. 🟠 Penting: DNS filter IoT bisa di-bypass, QoS tidak sesuai, WireGuard putus.
+3. 🟡 Minor: dokumentasi belum update, iot-limit belum dipasang, client isolation belum aktif.
+
+Perbaiki → ulangi bagian yang gagal → backup lagi.
+
+# 8. Kembali ke operasional rutin
+   
+Setelah semua PASS, tidak ada lagi yang perlu dikonfigurasi. Jalankan jadwal rutin yang sudah ada:
+
+| Waktu |	Kegiatan |
+| Harian otomatis |	Backup 03:00, upload 03:15 |
+| Mingguan |	Cek file backup di NAS, alert Telegram, sekilas /log print |
+| Bulanan |	Cek kesehatan router, lease DHCP (IoT/tamu/LAN), update RouterOS setelah backup |
+| 3–6 bulan |	Uji restore, review firewall/NAT/queue, perbarui dokumentasi |
+
+Perintah cek mingguan:
+
+/file print
+/system scheduler print
+/system resource print
+/log print
+/tool netwatch print
+
+Selesai — setelah audit ulang ini PASS, jaringan Anda punya 4 segmen terkelola (LAN, tamu, IoT, VPN), semua backup & monitoring berjalan, dan Anda bisa berhenti mengonfigurasi. Kalau nanti butuh fitur opsional lain atau ada temuan FAIL, tinggal lanjut ke sini.
