@@ -150,10 +150,10 @@ Setelah semua PASS, tidak ada lagi yang perlu dikonfigurasi. Jalankan jadwal rut
 
 Perintah cek mingguan:
 
-/file print
-/system scheduler print
-/system resource print
-/log print
-/tool netwatch print
+/file print <br>
+/system scheduler print <br>
+/system resource print <br>
+/log print <br>
+/tool netwatch print <br>
 
 Selesai — setelah audit ulang ini PASS, jaringan Anda punya 4 segmen terkelola (LAN, tamu, IoT, VPN), semua backup & monitoring berjalan, dan Anda bisa berhenti mengonfigurasi. Kalau nanti butuh fitur opsional lain atau ada temuan FAIL, tinggal lanjut ke sini.
