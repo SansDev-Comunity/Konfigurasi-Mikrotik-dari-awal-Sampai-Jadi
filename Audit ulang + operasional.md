@@ -127,7 +127,7 @@ Dari router:
 
 Salin ke NAS/cloud, matikan Safe Mode.
 
-# 8. Jika ada temuan FAIL
+# 7. Jika ada temuan FAIL
 
 Prioritas perbaikan:
 
